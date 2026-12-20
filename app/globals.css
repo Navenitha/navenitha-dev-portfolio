@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+/* Theme: dark is the default (no class / .dark). `.light` on <html> switches palettes. */
+@custom-variant light (&:where(.light, .light *));
+
+:root {
+  --bg: #060a13;
+  --bg-elevated: #0a101d;
+  --surface: #0d1424;
+  --surface-2: #121b2f;
+  --line: rgb(148 163 184 / 0.12);
+  --line-strong: rgb(148 163 184 / 0.22);
+  --fg: #e9eef6;
+  --fg-soft: #c3cbd8;
+  --muted: #8b96a8;
+  --faint: #5b667a;
+  --accent: #4d8dff;
+  --accent-strong: #79a9ff;
+  --accent-soft: rgb(77 141 255 / 0.12);
+  --violet: #9b8cff;
+  --violet-soft: rgb(155 140 255 / 0.12);
+  --success: #3fcf8e;
+  --danger: #ff6b7a;
+  --warning: #f5b84a;
+  --grid: rgb(148 163 184 / 0.055);
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 24px 60px -24px rgb(0 0 0 / 0.6);
+  color-scheme: dark;
+}
+
+.light {
+  --bg: #f6f7fa;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #eef1f6;
+  --line: rgb(15 23 42 / 0.09);
+  --line-strong: rgb(15 23 42 / 0.17);
+  --fg: #0a1222;
+  --fg-soft: #2b3547;
+  --muted: #5a6476;
+  --faint: #8a93a3;
+  --accent: #2160e0;
+  --accent-strong: #1748b0;
+  --accent-soft: rgb(33 96 224 / 0.09);
+  --violet: #6d4fe0;
+  --violet-soft: rgb(109 79 224 / 0.09);
+  --success: #138a55;
+  --danger: #d23347;
+  --warning: #a86a00;
+  --grid: rgb(15 23 42 / 0.05);
+  --shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 20px 50px -28px rgb(15 23 42 / 0.25);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-elevated: var(--bg-elevated);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-soft: var(--fg-soft);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-violet: var(--violet);
+  --color-violet-soft: var(--violet-soft);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+
+  --shadow-card: var(--shadow);
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--accent);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@utility text-balance-pretty {
+  text-wrap: balance;
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Code highlighting tokens */
+.tok-kw { color: #c792ea; }
+.tok-type { color: #7fdbca; }
+.tok-str { color: #ecc48d; }
+.tok-ann { color: #f78c6c; }
+.tok-com { color: #637389; font-style: italic; }
+.tok-num { color: #f78c6c; }
+.tok-fn { color: #82aaff; }
+.tok-tag { color: #7fdbca; }
+.tok-attr { color: #c5e478; }
+.light .tok-kw { color: #8a2fc9; }
+.light .tok-type { color: #087f73; }
+.light .tok-str { color: #a35a00; }
+.light .tok-ann { color: #c4441c; }
+.light .tok-com { color: #8691a3; }
+.light .tok-num { color: #c4441c; }
+.light .tok-fn { color: #2152c4; }
+.light .tok-tag { color: #087f73; }
+.light .tok-attr { color: #5b7a00; }
+
+@keyframes dash-flow {
+  to { stroke-dashoffset: -24; }
+}
+.flow-line {
+  stroke-dasharray: 4 8;
+  animation: dash-flow 1.4s linear infinite;
+}
+
+@keyframes scroll-cue {
+  0% { transform: translateY(0); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(12px); opacity: 0; }
+}
+.scroll-cue {
+  animation: scroll-cue 1.8s var(--ease-premium) infinite;
+}
