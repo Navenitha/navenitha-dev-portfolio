@@ -1,9 +1,8 @@
 "use client";
 
 import { motion } from "motion/react";
-import { ArrowDownRight, Download, Mail, Layers, Smartphone, Sparkles } from "lucide-react";
+import { ArrowDownRight, Mail, Layers, Smartphone, Sparkles } from "lucide-react";
 import { site } from "@/lib/site";
-import { asset } from "@/lib/paths";
 import { Accent, ButtonLink, LinkedInIcon } from "@/components/ui/primitives";
 import { HeroVisual } from "./HeroVisual";
 import { CharacterStage } from "./CharacterStage";
@@ -127,9 +126,6 @@ export function Hero() {
             <ButtonLink href="#work">
               Explore My Work
               <ArrowDownRight className="size-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:translate-y-0.5" />
-            </ButtonLink>
-            <ButtonLink href={asset(site.resumePath)} variant="secondary" download>
-              <Download className="size-4" /> Download Resume
             </ButtonLink>
             <div className="flex items-center gap-1 sm:ml-2">
               <a

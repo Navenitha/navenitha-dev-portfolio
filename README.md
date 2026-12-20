@@ -110,7 +110,6 @@ All content lives in three files. The components read from them.
 | `lib/profile.ts` | Skills, experience timeline, education, credentials |
 | `lib/projects.ts` | Projects and full case-study text |
 
-- **Resume:** replace `public/resume.pdf`, keeping the same file name.
 - **Character artwork:** images live in `public/character/`. Paths and the greeting text are set in `lib/site.ts` → `character`.
 - **Impact figures:** `lib/profile.ts` → `metrics`.
 - **Contact form:** messages are delivered by [FormSubmit](https://formsubmit.co) to the address in `lib/site.ts` → `email`. The first submission sends a one-time activation email to that inbox. Click its link once, and every later message arrives directly. Optional: paste the random alias FormSubmit gives you into `formEndpoint` to keep your address out of the request.
@@ -130,7 +129,7 @@ components/
   mockups/               Recreated, illustrative interface mockups
   ui/                    Shared UI primitives
 lib/                     Content and TypeScript types
-public/                  Static assets (resume)
+public/                  Static assets (character artwork)
 ```
 
 ## Contact

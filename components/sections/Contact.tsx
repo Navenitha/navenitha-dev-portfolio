@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "motion/react";
-import { ArrowUpRight, Check, CheckCircle2, Copy, Download, Loader2, Mail, Send } from "lucide-react";
+import { ArrowUpRight, Check, CheckCircle2, Copy, Loader2, Mail, Send } from "lucide-react";
 import { useState, type SubmitEvent } from "react";
 import { site } from "@/lib/site";
 import { asset } from "@/lib/paths";
@@ -133,22 +133,6 @@ export function Contact() {
                   <span>
                     <span className="block font-mono text-[10px] tracking-wider text-faint uppercase">LinkedIn</span>
                     <span className="block text-fg">Connect on LinkedIn</span>
-                  </span>
-                </span>
-                <ArrowUpRight className="size-4 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
-              </a>
-              <a
-                href={asset(site.resumePath)}
-                download
-                className="group flex items-center justify-between gap-4 rounded-2xl border border-line bg-surface/70 p-5 transition-colors hover:border-accent/50"
-              >
-                <span className="flex items-center gap-4">
-                  <span className="grid size-10 place-items-center rounded-xl bg-accent-soft text-accent">
-                    <Download className="size-4" aria-hidden />
-                  </span>
-                  <span>
-                    <span className="block font-mono text-[10px] tracking-wider text-faint uppercase">Resume</span>
-                    <span className="block text-fg">Download PDF</span>
                   </span>
                 </span>
                 <ArrowUpRight className="size-4 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />

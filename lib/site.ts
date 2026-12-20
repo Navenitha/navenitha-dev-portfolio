@@ -20,8 +20,6 @@ export const site = {
   // so your address isn't visible in the form's request.
   formEndpoint: "",
 
-  // Put your resume at /public/resume.pdf (keep this name, or change it here)
-  resumePath: "/resume.pdf",
 
   // Live site address (used for SEO, sitemap and Open Graph). Change it if you move to Vercel or a custom domain.
   url: "https://navenitha.github.io/navenitha-dev-portfolio",

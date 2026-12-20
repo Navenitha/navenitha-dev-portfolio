@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { Menu, Moon, Sun, X, Download } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
+import { LinkedInIcon } from "@/components/ui/primitives";
 import { useEffect, useState } from "react";
 import { navItems, site } from "@/lib/site";
-import { asset } from "@/lib/paths";
 import { useTheme } from "./Providers";
 
 function useActiveSection(ids: readonly string[], enabled: boolean) {
@@ -136,13 +136,6 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <a
-            href={asset(site.resumePath)}
-            download
-            className="hidden min-h-10 items-center gap-2 rounded-full border border-line px-4 text-[13px] text-fg-soft transition-colors hover:border-accent/60 hover:text-fg md:inline-flex"
-          >
-            <Download className="size-3.5" /> Resume
-          </a>
           <ThemeToggle />
           <button
             type="button"
@@ -190,11 +183,12 @@ export function Navbar() {
             </ul>
             <div className="container-page flex flex-col gap-3 pb-10">
               <a
-                href={asset(site.resumePath)}
-                download
+                href={site.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-fg text-sm font-medium text-bg"
               >
-                <Download className="size-4" /> Download Resume
+                <LinkedInIcon className="size-4" /> Connect on LinkedIn
               </a>
               <a
                 href={`mailto:${site.email}`}
