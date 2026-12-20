@@ -5,6 +5,7 @@ import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } fro
 import { Code2, Coffee, Database, Hand, Smartphone, Sparkles } from "lucide-react";
 import { useRef } from "react";
 import { site } from "@/lib/site";
+import { asset } from "@/lib/paths";
 
 const chips = [
   { label: "Java · Spring Boot", icon: Coffee, pos: "left-[-6%] top-[14%]", delay: 0.9, float: 0 },
@@ -94,7 +95,7 @@ export function CharacterStage() {
           >
             <div className="relative overflow-hidden rounded-[2.1rem] bg-surface">
               <Image
-                src={site.character.hero}
+                src={asset(site.character.hero)}
                 alt={site.character.heroAlt}
                 width={800}
                 height={800}

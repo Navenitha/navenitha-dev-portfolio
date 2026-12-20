@@ -23,8 +23,8 @@ export const site = {
   // Put your resume at /public/resume.pdf (keep this name, or change it here)
   resumePath: "/resume.pdf",
 
-  // PLACEHOLDER — set to your Vercel / custom domain after deploying (used for SEO + Open Graph)
-  url: "https://navenitha.vercel.app",
+  // Live site address (used for SEO, sitemap and Open Graph). Change it if you move to Vercel or a custom domain.
+  url: "https://navenitha.github.io/navenitha-dev-portfolio",
 
   // Optional: city shown in the footer. Leave empty to hide.
   location: "",

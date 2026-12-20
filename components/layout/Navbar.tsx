@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Menu, Moon, Sun, X, Download } from "lucide-react";
 import { useEffect, useState } from "react";
 import { navItems, site } from "@/lib/site";
+import { asset } from "@/lib/paths";
 import { useTheme } from "./Providers";
 
 function useActiveSection(ids: readonly string[], enabled: boolean) {
@@ -136,7 +137,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <a
-            href={site.resumePath}
+            href={asset(site.resumePath)}
             download
             className="hidden min-h-10 items-center gap-2 rounded-full border border-line px-4 text-[13px] text-fg-soft transition-colors hover:border-accent/60 hover:text-fg md:inline-flex"
           >
@@ -189,7 +190,7 @@ export function Navbar() {
             </ul>
             <div className="container-page flex flex-col gap-3 pb-10">
               <a
-                href={site.resumePath}
+                href={asset(site.resumePath)}
                 download
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-fg text-sm font-medium text-bg"
               >

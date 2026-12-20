@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { ArrowUpRight, Check, CheckCircle2, Copy, Download, Loader2, Mail, Send } from "lucide-react";
 import { useState, type SubmitEvent } from "react";
 import { site } from "@/lib/site";
+import { asset } from "@/lib/paths";
 import { Accent, LinkedInIcon } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -137,7 +138,7 @@ export function Contact() {
                 <ArrowUpRight className="size-4 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
               </a>
               <a
-                href={site.resumePath}
+                href={asset(site.resumePath)}
                 download
                 className="group flex items-center justify-between gap-4 rounded-2xl border border-line bg-surface/70 p-5 transition-colors hover:border-accent/50"
               >
@@ -164,7 +165,7 @@ export function Contact() {
                   className="relative shrink-0 rounded-full bg-gradient-to-br from-accent via-violet to-cyan p-[2px] shadow-[0_20px_50px_-20px_rgb(77_141_255/0.6)]"
                 >
                   <Image
-                    src={site.character.contact}
+                    src={asset(site.character.contact)}
                     alt={site.character.contactAlt}
                     width={400}
                     height={400}

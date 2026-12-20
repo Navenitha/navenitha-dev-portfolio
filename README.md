@@ -75,7 +75,22 @@ npm run dev          # start the dev server at http://localhost:3000
 
 ## Deployment
 
-The project is designed for **Vercel** and needs no environment variables.
+**Live site:** https://navenitha.github.io/navenitha-dev-portfolio/
+
+### GitHub Pages (current)
+
+The live site is a static export served from the `gh-pages` branch.
+
+```bash
+GITHUB_PAGES=true npm run build   # outputs the static site to /out
+touch out/.nojekyll               # lets GitHub Pages serve the _next folder
+```
+
+Publish the contents of `out/` to the `gh-pages` branch. In the repository, **Settings → Pages** should show **Deploy from a branch → gh-pages / (root)**.
+
+### Vercel (alternative)
+
+The project also deploys to **Vercel** with no environment variables.
 
 1. Sign in at [vercel.com](https://vercel.com) with GitHub.
 2. Choose **Add New → Project** and import this repository.
