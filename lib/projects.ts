@@ -24,38 +24,42 @@ export const projects: Project[] = [
   {
     slug: "ocare",
     name: "O'Care",
-    subtitle: "Student Safety & Management Platform",
+    subtitle: "School Safety & Management Platform",
     summary:
-      "A student safety and management platform with mobile apps for the school community and a web portal for administrators — SOS, real-time communication, announcements and case management.",
+      "A school safety and management platform with mobile apps for students, parents and teachers, and an admin portal for school management and student safety workflows.",
     categories: ["full-stack", "mobile", "backend"],
-    primaryCategory: "Full-Stack · Mobile",
+    primaryCategory: "Full-Stack · Mobile · Backend",
     tech: [
       "Java 21",
       "Spring Boot 3.4",
+      "Spring MVC",
       "Spring Data JPA",
+      "Spring Security",
       "Hibernate",
+      "Maven",
       "PostgreSQL",
       "Flyway",
+      "Redis",
       "React Native",
       "Expo",
       "Next.js",
+      "WebSocket",
+      "STOMP",
       "RabbitMQ",
-      "WebSocket / STOMP",
-      "JWT",
-      "RBAC",
     ],
     featured: true,
     visible: true,
     mockup: "ocare",
-    role: "Substantial contributor — mobile, backend, requirements & release",
+    role: "Full Stack Developer: mobile, backend, admin portal, security, testing and release",
     context:
-      "Team project. I made substantial contributions across mobile development, backend functionality, requirements and workflow planning, and the v1.1 store release. The platform's overall architecture and some backend, AI and infrastructure responsibilities were shared with or led by other team members.",
+      "Team project at OC Global Technology. The tabs below describe my own contributions. The platform's overall architecture and some components were shared with or led by other team members. All figures are my personal contributions, not company-wide totals.",
     highlights: [
-      "Built React Native screens and flows with Expo",
-      "Implemented Spring Boot APIs, business logic and JPA persistence",
-      "Prepared requirements and technical specifications",
-      "Shipped v1.1 to Google Play and the App Store via Expo EAS",
+      "Built and maintained 30+ React Native / Expo screens",
+      "Spring Boot APIs, JPA persistence and 16+ Flyway migrations",
+      "JWT + RBAC across 5 roles; resolved 13 security and access-control issues",
+      "Personally submitted v1.1 to Google Play and the App Store",
     ],
+    tabs: ["Overview", "Backend", "Mobile", "Admin", "Security", "Testing", "Release"],
     architecture: [
       {
         label: "Clients",
@@ -65,107 +69,142 @@ export const projects: Project[] = [
         ],
       },
       {
-        label: "Application",
+        label: "Security layer",
         nodes: [
-          { name: "REST API", detail: "Spring Boot 3.4 · Java 21" },
-          { name: "Auth & RBAC", detail: "JWT · role-based access" },
-          { name: "Real-time", detail: "WebSocket · STOMP" },
+          { name: "JWT authentication", detail: "Spring Security" },
+          { name: "Role-based access", detail: "5 roles · school scoping" },
         ],
       },
       {
-        label: "Data & messaging",
+        label: "Application",
         nodes: [
-          { name: "PostgreSQL", detail: "Spring Data JPA · Hibernate · Flyway" },
-          { name: "Message broker", detail: "RabbitMQ" },
+          { name: "REST API", detail: "Spring Boot 3.4 · Spring MVC" },
+          { name: "Service layer", detail: "Business rules" },
+          { name: "Real-time", detail: "WebSocket · STOMP · RabbitMQ" },
+        ],
+      },
+      {
+        label: "Data",
+        nodes: [
+          { name: "Spring Data JPA", detail: "Hibernate" },
+          { name: "PostgreSQL", detail: "Flyway migrations" },
+          { name: "Redis", detail: "Dashboard metric cache" },
         ],
       },
     ],
     sections: [
       {
         id: "overview",
+        tab: "Overview",
         title: "Project overview",
         body: [
-          "O'Care brings student safety and day-to-day school management into one platform. Students and other school users work in a mobile app, while administrators manage the platform from a web portal.",
-          "The feature set covers SOS alerts, real-time communication, a student diary, posts and announcements, notifications, AI-assisted case management and school safety workflows — all scoped by user role.",
-        ],
-      },
-      {
-        id: "problem",
-        title: "Problem & purpose",
-        body: [
-          "Safety concerns, everyday communication and administrative follow-up often live in separate channels. That makes it harder to respond quickly and to keep a clear record of what happened next.",
-          "O'Care's purpose is to give each role a focused tool: a fast way to raise an alert or share information on mobile, and a structured place for administrators to manage cases, users and announcements.",
+          "O'Care brings school safety and day-to-day school management into one platform. Students, parents and teachers use mobile apps; school staff manage the platform from a Next.js admin portal.",
+          "Features include SOS alerts, real-time messaging, student diaries, announcements, push notifications, case management and AI-flagged content review, each scoped by role and by school.",
         ],
       },
       {
         id: "architecture",
+        tab: "Overview",
         title: "System architecture",
         body: [
-          "At a high level, mobile and web clients talk to a Spring Boot REST API secured with JWT and role-based access control. PostgreSQL is the system of record, with schema changes managed through Flyway migrations. Real-time features use WebSocket/STOMP, and RabbitMQ supports asynchronous messaging.",
-          "The diagram here is an illustrative, simplified view of those layers — not the production architecture.",
-        ],
-      },
-      {
-        id: "responsibilities",
-        title: "My responsibilities",
-        body: [
-          "My work spanned planning, implementation and release. I did not design or build the platform alone; the points below are the areas I contributed to within the team.",
-        ],
-        bullets: [
-          "Requirements analysis and technical specification preparation",
-          "Planning application workflows across user roles",
-          "React Native mobile application development",
-          "Backend development with Java and Spring Boot",
-          "REST API integration between the mobile app and backend",
-          "Business logic and database functionality with PostgreSQL and Spring Data JPA",
-          "Role-based application functionality",
-          "Debugging and deployment activities",
-          "Preparing and submitting version 1.1 to Google Play and the Apple App Store through Expo EAS",
-        ],
-      },
-      {
-        id: "mobile",
-        title: "Mobile application development",
-        body: [
-          "On mobile I worked in React Native with Expo, building screens and flows and connecting them to the backend REST APIs. Because the app serves several roles, a good part of the work was making sure each role sees the right navigation, actions and data.",
-          "For release 1.1 I prepared and submitted builds through Expo Application Services (EAS) to both Google Play and the Apple App Store.",
+          "Mobile and web clients call a Spring Boot REST API. Every request first passes a security layer (JWT authentication and role-based access control) before the service layer applies business rules. Spring Data JPA and Hibernate persist data in PostgreSQL, with schema changes versioned through Flyway. Redis caches dashboard metrics, and real-time features run over WebSocket/STOMP with RabbitMQ.",
+          "The diagram is an illustrative, simplified view, not the production infrastructure.",
         ],
       },
       {
         id: "backend",
-        title: "Backend implementation",
-        body: [
-          "On the backend I contributed Spring Boot endpoints, service-layer business logic and persistence using Spring Data JPA and Hibernate against PostgreSQL. The typical shape is a controller that validates and maps a request, a service that applies the rules and role checks, and a repository that handles data access.",
-        ],
-      },
-      {
-        id: "challenges",
-        title: "Engineering considerations",
-        body: [
-          "A platform like this puts a few constraints front and centre, and they shaped how features were planned and built:",
-        ],
-        bullets: [
-          "Role-aware behaviour end-to-end — the same feature can mean different screens, permissions and data for different users.",
-          "Keeping mobile and API contracts in step as features evolve on both sides.",
-          "Safety-related flows such as SOS need to be simple to trigger and clear in what happens next.",
-          "Shipping to two app stores means planning builds, versioning and review requirements around the release.",
-        ],
-      },
-      {
-        id: "visuals",
-        title: "Interface illustrations",
-        body: [
-          "The screens shown are recreated illustrations using fictional data. They are not production screenshots and contain no real student or school information.",
-        ],
-      },
-      {
-        id: "learnings",
-        title: "Key learnings",
+        tab: "Backend",
+        title: "Backend development",
         body: [],
         bullets: [
-          "Turning requirements into concrete workflows before writing code saves rework across mobile and backend.",
-          "Role-based access is easiest to reason about when it is enforced at the API, not only hidden in the UI.",
-          "A store release is its own piece of engineering work — builds, versioning and submission all need planning.",
+          "Contributed to REST API development with Java 21 and Spring Boot 3.4.",
+          "Implemented service-layer business logic and data persistence with Spring Data JPA and Hibernate.",
+          "Worked on school administration, student management, SOS alerts, case management, announcements and messaging workflows.",
+          "Contributed to database development with PostgreSQL and 16+ Flyway migrations.",
+          "Worked with Redis caching for dashboard metrics.",
+        ],
+      },
+      {
+        id: "realtime",
+        tab: "Backend",
+        title: "Real-time communication",
+        body: ["Chat and live updates run over WebSocket and STOMP. My work on reliability:"],
+        bullets: [
+          "Database-level pagination, so long conversations load in pages and not all at once.",
+          "Post-commit message broadcasting, so a message is pushed to subscribers only after it is safely saved.",
+          "Accurate read receipts.",
+        ],
+      },
+      {
+        id: "mobile",
+        tab: "Mobile",
+        title: "Mobile development",
+        body: [],
+        bullets: [
+          "Built and maintained 30+ React Native and Expo screens.",
+          "Supported student, parent, teacher and administrative workflows.",
+          "Worked on SOS alerts, diaries, announcements, messaging and push notifications.",
+          "Implemented offline-first messaging with a persisted retry queue and an offline cache, so messages written without a connection are kept and sent later.",
+          "Contributed to the Student V2 redesign with Light and Dark themes.",
+        ],
+      },
+      {
+        id: "admin",
+        tab: "Admin",
+        title: "Administrative portal",
+        body: ["Developed and enhanced Next.js workflows that school staff use to run the platform:"],
+        bullets: [
+          "Student records",
+          "CSV import of student data",
+          "Class assignment",
+          "Case management",
+          "Review of AI-flagged content",
+        ],
+      },
+      {
+        id: "security",
+        tab: "Security",
+        title: "Security and access control",
+        body: [
+          "A school platform holds data about children, so who can see what matters as much as any feature. I implemented and maintained JWT authentication and role-based access control for five roles: Student, Parent, Teacher, Coordinator and Administrator.",
+        ],
+        bullets: [
+          "Investigated and resolved 13 security and access-control issues.",
+          "Data isolation between schools: making sure a user can only reach records belonging to their own school.",
+          "Identity protection for anonymous posts: making sure anonymous content can't be traced back to its author through the API.",
+          "Rate limiting: closing a path that let requests get around the rate limit.",
+        ],
+      },
+      {
+        id: "isolation",
+        tab: "Security",
+        title: "Why school-level isolation matters",
+        body: [
+          "Many schools share one platform, so the boundary between schools has to be enforced on the server for every query, not just hidden in the interface. A single missed check can expose one school's student data to another. Treating the school as part of every authorisation decision is what keeps the whole system trustworthy.",
+        ],
+      },
+      {
+        id: "testing",
+        tab: "Testing",
+        title: "Testing and quality",
+        body: [],
+        bullets: [
+          "Resolved 253 bugs.",
+          "Reported 300+ defects found during testing.",
+          "Documented 68 detailed issue investigations.",
+          "Performed unit, functional, integration and regression testing.",
+          "Used JUnit and Testcontainers for backend tests and Jest for JavaScript and TypeScript.",
+        ],
+      },
+      {
+        id: "release",
+        tab: "Release",
+        title: "Production release",
+        body: [],
+        bullets: [
+          "Contributed to production deployment activities using Expo Application Services (EAS).",
+          "Personally submitted O'Care v1.1 to Google Play and the Apple App Store.",
+          "Troubleshot and resolved an Android R8 build issue that was blocking the release build.",
         ],
       },
     ],
@@ -175,95 +214,77 @@ export const projects: Project[] = [
     name: "Nexus Hub",
     subtitle: "AI Agent Platform",
     summary:
-      "An AI-agent-oriented application combining a React frontend, Java/Spring Boot services and Python-based AI workflows.",
+      "An AI-agent-oriented application combining a React frontend, Java/Spring Boot backend services and Python-based AI workflows.",
     categories: ["full-stack", "backend", "ai-ml"],
     primaryCategory: "Full-Stack · AI",
     tech: ["Java", "Spring Boot", "Python", "React"],
     featured: true,
     visible: true,
     mockup: "nexus",
-    role: "Contributor — Java/Spring Boot, Python and React",
+    role: "Software Engineer: backend, integration and enhancements",
     context:
-      "Team project. My contributions involved Java/Spring Boot, Python and React. Specific AI models, agent frameworks and infrastructure are intentionally not described here.",
+      "Team project at Imagine AI. Specific AI models, agent frameworks and infrastructure are intentionally not described here.",
     highlights: [
-      "Worked across a React UI, Spring Boot services and Python components",
-      "Focus on application engineering and system integration",
-      "Connected user-facing flows to AI-related workflows",
+      "Backend development with Java and Spring Boot",
+      "React frontend integrated with backend services",
+      "Worked across application services and AI capabilities",
     ],
     architecture: [
-      {
-        label: "Interface",
-        nodes: [{ name: "Web app", detail: "React" }],
-      },
-      {
-        label: "Application services",
-        nodes: [{ name: "Platform API", detail: "Java · Spring Boot" }],
-      },
-      {
-        label: "AI workflows",
-        nodes: [{ name: "Agent services", detail: "Python" }],
-      },
+      { label: "Interface", nodes: [{ name: "Web app", detail: "React" }] },
+      { label: "Application services", nodes: [{ name: "Platform API", detail: "Java · Spring Boot" }] },
+      { label: "AI workflows", nodes: [{ name: "Agent services", detail: "Python" }] },
     ],
     sections: [
       {
         id: "overview",
         title: "Project overview",
         body: [
-          "Nexus Hub is an AI-agent-oriented application. Users interact through a React interface; Java/Spring Boot services provide the application backend; and Python components handle AI-related workflows.",
+          "Nexus Hub is an AI-agent-oriented application. People work in a React interface, Java/Spring Boot services provide the application backend, and Python components handle AI workflows.",
         ],
       },
       {
         id: "architecture",
         title: "How the pieces relate",
         body: [
-          "From an application-engineering point of view the system has three layers: the frontend that people use, backend services that own application logic and data, and AI-related services that the backend coordinates with. The interesting work sits at the boundaries — defining what each layer is responsible for and how requests move between them.",
-          "The diagram is an illustrative view of that separation, not the production design.",
+          "The system has three layers: the frontend people use, backend services that own application logic and data, and AI services that the backend coordinates with. Most of the interesting work happens where the layers meet.",
+          "The diagram is an illustrative view, not the production design.",
         ],
       },
       {
         id: "responsibilities",
         title: "My contributions",
-        body: [
-          "My work on Nexus Hub involved Java/Spring Boot, Python and React — contributing to backend services, frontend integration and the connection between them and the AI-related functionality, as part of the team.",
-        ],
-      },
-      {
-        id: "learnings",
-        title: "Key learnings",
         body: [],
         bullets: [
-          "Clear contracts between a Java backend and Python services make a polyglot system easier to work on.",
-          "AI features still need ordinary, solid application engineering around them — state, errors and UX.",
+          "Backend application development with Java and Spring Boot.",
+          "API integration and application workflows.",
+          "Frontend and backend integration with React.",
+          "Collaboration across application services and AI capabilities.",
+          "Debugging and application enhancements.",
         ],
       },
     ],
   },
   {
     slug: "lisa",
-    name: "Lisa",
-    subtitle: "On-Prem AI Presenter",
+    name: "Lisa AI Presenter",
+    subtitle: "On-Premise AI Avatar Platform",
     summary:
-      "A desktop AI presentation application that runs on-premises — open a document, chat about it, and hear responses with text-to-speech.",
+      "A desktop AI presentation application that runs on-premises: open a document, interact through chat and receive spoken responses.",
     categories: ["full-stack", "ai-ml"],
     primaryCategory: "Desktop · AI",
-    tech: ["Electron", "FastAPI", "Python", "PDF processing", "Chat", "Text-to-Speech"],
+    tech: ["Python", "FastAPI", "Electron", "React", "PDF processing", "Text-to-Speech"],
     featured: true,
     visible: true,
     mockup: "lisa",
-    role: "Contributor — team project",
-    // VERIFY: describe your specific contribution scope here (e.g. which layer you worked on).
-    context:
-      "Team project. I contributed to the application's development; components I did not implement myself are described only at the level of how the application works.",
+    role: "Software Engineer: integration and interface enhancements",
+    context: "Team project at Imagine AI. The case study explains how the application works and the parts I worked on.",
     highlights: [
-      "Electron desktop shell with a Python/FastAPI service layer",
-      "Document interaction with PDF processing",
-      "Chat-based interaction with voice output",
+      "PDF processing and document-based interaction",
+      "Chat functionality with text-to-speech output",
+      "Application integration and UI enhancements",
     ],
     architecture: [
-      {
-        label: "Desktop",
-        nodes: [{ name: "Presenter app", detail: "Electron" }],
-      },
+      { label: "Desktop", nodes: [{ name: "Presenter app", detail: "Electron · React" }] },
       {
         label: "Local services",
         nodes: [
@@ -278,34 +299,29 @@ export const projects: Project[] = [
         id: "overview",
         title: "Project overview",
         body: [
-          "Lisa is an on-premises AI presentation application. A user loads a document, interacts with it through chat, and the application can respond with voice output — all within a desktop app rather than a hosted web service.",
+          "Lisa is an on-premises AI presenter. A user opens a document, asks about it in chat, and hears the answer spoken aloud by an avatar, all inside a desktop app rather than a hosted web service.",
         ],
       },
       {
         id: "workflow",
         title: "Application workflow",
-        body: ["At a high level, a session follows four steps:"],
+        body: ["A session follows four steps:"],
         bullets: [
-          "Load — a PDF is opened in the Electron app and passed to the local Python service for processing.",
-          "Ask — the user chats about the document from the desktop interface.",
-          "Respond — the FastAPI service returns a response to the app.",
-          "Present — the response is shown and can be spoken aloud using text-to-speech.",
+          "Load: a PDF is opened in the Electron app and processed by the local Python service.",
+          "Ask: the user chats about the document.",
+          "Respond: the FastAPI service returns an answer.",
+          "Present: the answer is shown and spoken with text-to-speech.",
         ],
       },
       {
         id: "responsibilities",
         title: "My contributions",
-        body: [
-          "I contributed to Lisa as part of the team. This case study explains how the application fits together rather than claiming ownership of individual components.",
-        ],
-      },
-      {
-        id: "learnings",
-        title: "Key learnings",
         body: [],
         bullets: [
-          "Running on-prem changes the design: the desktop app and local services have to be packaged and started together.",
-          "A local HTTP API (FastAPI) is a clean boundary between an Electron UI and Python processing.",
+          "PDF processing and document-based interactions.",
+          "Chat functionality.",
+          "Text-to-speech integration.",
+          "Application integration and user-interface enhancements.",
         ],
       },
     ],
@@ -313,67 +329,52 @@ export const projects: Project[] = [
   {
     slug: "dyson-cyclone",
     name: "Dyson & Cyclone",
-    subtitle: "Computer Vision Projects",
+    subtitle: "Computer Vision Monitoring",
     summary:
-      "Computer-vision work involving monitoring, image validation, annotation and real-time processing workflows with Python and OpenCV.",
+      "Computer-vision work covering monitoring, image validation, annotation and real-time processing with Python and OpenCV.",
     categories: ["ai-ml"],
     primaryCategory: "AI · Computer Vision",
     tech: ["Python", "OpenCV", "Computer Vision"],
     featured: true,
     visible: true,
     mockup: "vision",
-    role: "Contributor — Python / OpenCV workflows",
-    context:
-      "Professional computer-vision work. Model architectures, datasets and accuracy figures are intentionally not described.",
-    highlights: [
-      "Monitoring and real-time processing workflows",
-      "Image validation and annotation",
-      "Python and OpenCV",
-    ],
+    role: "Software Engineer: Python / OpenCV workflows",
+    context: "Professional computer-vision work at Imagine AI. Model architectures, datasets and accuracy figures are intentionally not described.",
+    highlights: ["Image annotation and detection validation", "Image processing and monitoring", "Troubleshooting computer-vision output"],
     sections: [
       {
         id: "overview",
         title: "Project overview",
         body: [
-          "Dyson and Cyclone are computer-vision projects covering monitoring, image validation, annotation and real-time processing workflows, built with Python and OpenCV.",
+          "Dyson and Cyclone are computer-vision projects covering monitoring, image validation, annotation and real-time processing, built with Python and OpenCV.",
         ],
       },
       {
         id: "concepts",
-        title: "Workflow concepts",
-        body: [
-          "The illustrative dashboard shows the kinds of stages these workflows involve. It uses fictional data and does not represent real results.",
-        ],
+        title: "The pipeline",
+        body: ["The illustrative dashboard uses fictional data. The work follows four stages:"],
         bullets: [
-          "Capture — frames arrive from a camera or image source.",
-          "Process — OpenCV handles image operations such as resizing, colour conversion and region extraction.",
-          "Validate — images are checked against expected conditions before they move on.",
-          "Annotate — regions of interest are labelled for review or downstream use.",
-          "Monitor — results are surfaced so a person can follow what is happening in real time.",
+          "Capture: frames arrive from a camera or image source.",
+          "Process: OpenCV handles operations such as resizing, colour conversion and region extraction.",
+          "Validate: detections are checked against expected conditions.",
+          "Annotate: regions of interest are labelled for review.",
         ],
       },
       {
         id: "responsibilities",
         title: "My contributions",
-        body: [
-          "I worked with Python and OpenCV on these workflows as part of the team.",
-        ],
-      },
-      {
-        id: "learnings",
-        title: "Key learnings",
         body: [],
         bullets: [
-          "Real-time processing is as much about the pipeline around the image as the image operation itself.",
-          "Validation and annotation steps make computer-vision output easier for people to trust and review.",
+          "Image annotation.",
+          "Detection validation.",
+          "Image processing.",
+          "Monitoring-related computer-vision functionality.",
+          "Troubleshooting computer-vision outputs.",
         ],
       },
     ],
   },
 
-  // ── Secondary projects ───────────────────────────────────────────
-  // Hidden until confirmed against your resume. Fill in the details and
-  // set `visible: true` to show them under "More projects".
   {
     slug: "gatherwave",
     name: "GatherWave",

@@ -1,4 +1,5 @@
 import { Hero } from "@/components/sections/Hero";
+import { Impact } from "@/components/sections/Impact";
 import { About } from "@/components/sections/About";
 import { Toolkit } from "@/components/sections/Toolkit";
 import { Projects } from "@/components/sections/Projects";
@@ -12,12 +13,13 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <Impact />
       <About />
-      <Toolkit />
+      <Journey />
       <Projects />
       <EngineeringInAction />
       <Playground />
-      <Journey />
+      <Toolkit />
       <Learning />
       <Contact />
     </>

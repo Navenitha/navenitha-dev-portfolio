@@ -9,7 +9,7 @@ export function Learning() {
       <div className="container-page">
         <SectionHeading
           id="learning-title"
-          index="08"
+          index="09"
           eyebrow="Education & development"
           title={
             <>

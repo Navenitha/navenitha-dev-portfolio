@@ -54,7 +54,7 @@ export function Playground() {
       <div className="container-page">
         <SectionHeading
           id="playground-title"
-          index="06"
+          index="07"
           eyebrow="Technical demos"
           title={
             <>

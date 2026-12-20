@@ -5,8 +5,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { getProject, visibleProjects } from "@/lib/projects";
 import { IllustrativeBadge, Tag } from "@/components/ui/primitives";
 import { ProjectMockup } from "@/components/mockups/Mockups";
-import { LayerDiagram } from "@/components/projects/LayerDiagram";
-import { CaseStudyToc } from "@/components/projects/CaseStudyToc";
+import { CaseStudyContent } from "@/components/projects/CaseStudyContent";
 
 export function generateStaticParams() {
   return visibleProjects.map((p) => ({ slug: p.slug }));
@@ -34,8 +33,6 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   const idx = visibleProjects.indexOf(project);
   const next = visibleProjects[(idx + 1) % visibleProjects.length];
   const prev = visibleProjects[(idx - 1 + visibleProjects.length) % visibleProjects.length];
-  const diagramAfter =
-    project.sections.find((s) => s.id === "architecture" || s.id === "workflow")?.id ?? project.sections[0]?.id;
 
   return (
     <article className="relative pt-28 pb-24 sm:pt-32">
@@ -94,48 +91,13 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           </figcaption>
         </figure>
 
-        <div className="mt-20 grid gap-12 lg:grid-cols-12">
-          <aside className="hidden lg:col-span-3 lg:block">
-            <CaseStudyToc sections={project.sections.map((s) => ({ id: s.id, title: s.title }))} />
-          </aside>
+        <CaseStudyContent project={project} />
 
-          <div className="min-w-0 lg:col-span-8 lg:col-start-5">
-            {project.sections.map((s, i) => (
-              <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`} className="scroll-mt-28 border-t border-line py-10 first:border-0 first:pt-0">
-                <p className="font-mono text-[11px] text-faint">{String(i + 1).padStart(2, "0")}</p>
-                <h2 id={`${s.id}-h`} className="mt-2 text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
-                  {s.title}
-                </h2>
-                <div className="mt-5 space-y-4 text-[16.5px] leading-[1.75] text-fg-soft">
-                  {s.body.map((para) => (
-                    <p key={para}>{para}</p>
-                  ))}
-                </div>
-                {s.bullets && (
-                  <ul className="mt-5 space-y-3">
-                    {s.bullets.map((b) => (
-                      <li key={b} className="flex gap-3 text-[15.5px] leading-relaxed text-fg-soft">
-                        <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
-                        {b}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {s.id === diagramAfter && project.architecture && (
-                  <LayerDiagram
-                    layers={project.architecture}
-                    caption="Simplified illustration of how the main layers relate. Not a production architecture diagram."
-                  />
-                )}
-              </section>
-            ))}
-
-            <p className="mt-6 rounded-xl border border-line bg-surface/50 p-4 text-xs leading-relaxed text-muted">
-              This case study was written for a public portfolio. It describes the work at a high level and leaves out
-              proprietary code, internal systems, business rules and any personal data.
-            </p>
-          </div>
-        </div>
+        <p className="mx-auto mt-12 max-w-3xl rounded-xl border border-line bg-surface/50 p-4 text-xs leading-relaxed text-muted">
+          This case study was written for a public portfolio. It describes the work at a high level and leaves out
+          proprietary code, internal systems, business rules and any personal data. Interface visuals are recreated
+          with fictional data.
+        </p>
 
         <nav aria-label="More case studies" className="mt-20 grid gap-4 border-t border-line pt-10 sm:grid-cols-2">
           {[prev, next].map((p, i) =>

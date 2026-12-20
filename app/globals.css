@@ -19,6 +19,8 @@
   --accent-soft: rgb(77 141 255 / 0.12);
   --violet: #9b8cff;
   --violet-soft: rgb(155 140 255 / 0.12);
+  --cyan: #3fd5e8;
+  --cyan-soft: rgb(63 213 232 / 0.12);
   --success: #3fcf8e;
   --danger: #ff6b7a;
   --warning: #f5b84a;
@@ -43,6 +45,8 @@
   --accent-soft: rgb(33 96 224 / 0.09);
   --violet: #6d4fe0;
   --violet-soft: rgb(109 79 224 / 0.09);
+  --cyan: #0891b2;
+  --cyan-soft: rgb(8 145 178 / 0.09);
   --success: #138a55;
   --danger: #d23347;
   --warning: #a86a00;
@@ -67,6 +71,8 @@
   --color-accent-soft: var(--accent-soft);
   --color-violet: var(--violet);
   --color-violet-soft: var(--violet-soft);
+  --color-cyan: var(--cyan);
+  --color-cyan-soft: var(--cyan-soft);
   --color-success: var(--success);
   --color-danger: var(--danger);
   --color-warning: var(--warning);
@@ -186,4 +192,17 @@
 }
 .scroll-cue {
   animation: scroll-cue 1.8s var(--ease-premium) infinite;
+}
+
+/* Hero particles: drift slowly, disabled under reduced motion by the global rule above */
+@keyframes particle-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.15; }
+  50% { transform: translate3d(var(--dx, 12px), var(--dy, -24px), 0); opacity: 0.7; }
+}
+.particle {
+  position: absolute;
+  border-radius: 9999px;
+  background: var(--accent-strong);
+  animation: particle-drift var(--dur, 9s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
 }

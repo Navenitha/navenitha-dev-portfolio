@@ -26,7 +26,7 @@ export function Projects() {
       <div className="container-page">
         <SectionHeading
           id="work-title"
-          index="04"
+          index="05"
           eyebrow="Featured projects"
           title={
             <>

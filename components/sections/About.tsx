@@ -16,7 +16,7 @@ export function About() {
   const facts = [
     { icon: Briefcase, k: "Currently", v: `${current.title}, ${current.company}` },
     { icon: GraduationCap, k: "Education", v: `BCS (Software Engineering) (Hons.), UNITEN${education.date ? ` · ${education.date}` : ""}` },
-    { icon: Rocket, k: "Shipped", v: "O'Care v1.1 to Google Play & the App Store (team release)" },
+    { icon: Rocket, k: "Shipped", v: "Personally submitted O'Care v1.1 to Google Play & the App Store" },
     { icon: Workflow, k: "Also do", v: "Requirements analysis, specs & workflow planning" },
   ];
 
@@ -25,7 +25,7 @@ export function About() {
       <div className="container-page">
         <SectionHeading
           id="about-title"
-          index="02"
+          index="03"
           eyebrow="About"
           title={
             <>

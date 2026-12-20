@@ -1,6 +1,7 @@
 import { roles } from "@/lib/profile";
 import { Accent, SectionHeading, Tag } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
+import { TimelineLine } from "@/components/ui/TimelineLine";
 
 export function Journey() {
   return (
@@ -8,7 +9,7 @@ export function Journey() {
       <div className="container-page">
         <SectionHeading
           id="journey-title"
-          index="07"
+          index="04"
           eyebrow="Experience"
           title={
             <>
@@ -18,7 +19,7 @@ export function Journey() {
         />
 
         <ol className="relative md:ml-[25%]">
-          <span className="absolute top-2 bottom-2 left-[7px] w-px bg-gradient-to-b from-accent via-line-strong to-transparent" aria-hidden />
+          <TimelineLine />
           {roles.map((r, i) => (
             <li key={`${r.company}-${r.title}`} className="relative pb-14 pl-10 last:pb-0">
               <span

@@ -51,11 +51,11 @@ export function EngineeringInAction() {
       <div className="container-page relative">
         <SectionHeading
           id="engineering-title"
-          index="05"
-          eyebrow="Engineering in action"
+          index="06"
+          eyebrow="Interactive architecture"
           title={
             <>
-              Beyond Writing <Accent>Code.</Accent>
+              Inside the <Accent>System.</Accent>
             </>
           }
           intro="How I think about systems: where responsibilities sit, how a request travels, and how access is enforced. Three hands-on demonstrations."

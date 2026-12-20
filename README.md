@@ -35,11 +35,13 @@ There's no backend and no database. The whole site is statically generated.
 
 ## Features
 
+- **Animated character hero:** illustrated portrait with an entrance animation, idle float, cursor-reactive tilt, a speech bubble and floating technology chips
+- **Engineering Impact dashboard:** animated counters for my O'Care contributions (bugs resolved, PRs, investigations and more), each with a hover or tap explanation
 - **Dark-first design with a light theme**, a theme switcher that remembers the visitor's choice, and no flash of the wrong theme on load
 - **Animated hero system map** you can hover or tap to trace connections
 - **Interactive toolkit:** technologies grouped by category, honestly marked as *Applied*, *Familiar* or *Learning*, and linked to the projects where they were used
 - **Project grid with filters** for All, Full-Stack, Backend, Mobile and AI / ML, with animated layout changes
-- **Case-study pages** for every project: overview, architecture diagram, responsibilities, considerations, learnings and a table of contents
+- **Case-study pages** for every project. O'Care has a tabbed case study (Overview, Backend, Mobile, Admin, Security, Testing, Release) with deep links such as `/projects/ocare#security`
 - **System architecture explorer:** clickable components with animated data flow
 - **REST API simulator:** pick an endpoint, edit the body, change the caller's role and follow the request through each layer (201, 400, 401, 403 and 404 paths). Runs entirely in the browser.
 - **RBAC explorer:** authentication, then role resolution, then a permission check, with access granted or denied
@@ -94,6 +96,8 @@ All content lives in three files. The components read from them.
 | `lib/projects.ts` | Projects and full case-study text |
 
 - **Resume:** replace `public/resume.pdf`, keeping the same file name.
+- **Character artwork:** images live in `public/character/`. Paths and the greeting text are set in `lib/site.ts` → `character`.
+- **Impact figures:** `lib/profile.ts` → `metrics`.
 - **Projects:** each project has `categories` (filters), `featured`, `visible` and `sections` (case-study body). Every visible project gets a page at `/projects/<slug>`.
 - **Placeholders:** search the code for `PLACEHOLDER` and `VERIFY` to find values that still need confirming.
 
@@ -115,8 +119,8 @@ public/                  Static assets (resume)
 
 ## Contact
 
-- LinkedIn: see the link on the live site
-- Email: see the contact section on the live site
+- Email: navenithajeganath9497@gmail.com
+- LinkedIn: [linkedin.com/in/navenitha-jeganath-544bb722b](https://www.linkedin.com/in/navenitha-jeganath-544bb722b)
 
 ---
 

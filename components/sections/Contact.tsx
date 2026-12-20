@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import { motion } from "motion/react";
 import { ArrowUpRight, Download, Mail, Send } from "lucide-react";
 import { useState, type SubmitEvent } from "react";
 import { site } from "@/lib/site";
@@ -31,7 +33,7 @@ export function Contact() {
         <div className="grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-6">
             <p className="flex items-center gap-3 font-mono text-xs tracking-wide text-muted uppercase">
-              <span className="text-accent">09</span>
+              <span className="text-accent">10</span>
               <span className="h-px w-8 bg-line-strong" aria-hidden />
               Contact
             </p>
@@ -42,8 +44,8 @@ export function Contact() {
               Let&apos;s Build Something <Accent>Meaningful.</Accent>
             </h2>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
-              I&apos;m always interested in connecting with engineering teams and exploring opportunities to build
-              impactful software solutions.
+              I&apos;m interested in connecting with engineering teams and exploring opportunities to build impactful
+              software products across full-stack engineering, mobile applications and AI.
             </p>
 
             <div className="mt-10 space-y-3">
@@ -99,6 +101,34 @@ export function Contact() {
           </Reveal>
 
           <Reveal delay={0.1} className="lg:col-span-5 lg:col-start-8">
+            {site.character.contact && (
+              <div className="mb-6 flex items-end gap-4">
+                <motion.div
+                  animate={{ y: [0, -6, 0] }}
+                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                  className="relative shrink-0 rounded-full bg-gradient-to-br from-accent via-violet to-cyan p-[2px] shadow-[0_20px_50px_-20px_rgb(77_141_255/0.6)]"
+                >
+                  <Image
+                    src={site.character.contact}
+                    alt={site.character.contactAlt}
+                    width={400}
+                    height={400}
+                    sizes="96px"
+                    className="size-20 rounded-full object-cover sm:size-24"
+                  />
+                </motion.div>
+                <motion.p
+                  initial={{ opacity: 0, scale: 0.8, x: -8 }}
+                  whileInView={{ opacity: 1, scale: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ type: "spring", stiffness: 240, damping: 18, delay: 0.3 }}
+                  style={{ transformOrigin: "bottom left" }}
+                  className="mb-6 rounded-2xl rounded-bl-sm border border-line-strong bg-elevated/90 px-4 py-2.5 text-sm text-fg shadow-card backdrop-blur-md"
+                >
+                  Let&apos;s talk about what you&apos;re building.
+                </motion.p>
+              </div>
+            )}
             <form onSubmit={onSubmit} className="rounded-3xl border border-line bg-surface/80 p-6 shadow-card backdrop-blur sm:p-8">
               <p className="text-lg font-semibold tracking-tight text-fg">Send a quick note</p>
               <p className="mt-1 text-sm text-muted">Opens your email app with the message ready to send.</p>

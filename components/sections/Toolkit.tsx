@@ -31,7 +31,7 @@ export function Toolkit() {
       <div className="container-page">
         <SectionHeading
           id="toolkit-title"
-          index="03"
+          index="08"
           eyebrow="Technical expertise"
           title={
             <>

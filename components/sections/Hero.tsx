@@ -5,6 +5,18 @@ import { ArrowDownRight, Download, Mail, Layers, Smartphone, Sparkles } from "lu
 import { site } from "@/lib/site";
 import { Accent, ButtonLink, LinkedInIcon } from "@/components/ui/primitives";
 import { HeroVisual } from "./HeroVisual";
+import { CharacterStage } from "./CharacterStage";
+
+// Deterministic particle layout (no Math.random, so server and client render the same)
+const particles = Array.from({ length: 22 }, (_, i) => ({
+  left: `${(i * 37 + 11) % 100}%`,
+  top: `${(i * 53 + 7) % 100}%`,
+  size: 1.5 + (i % 3),
+  dur: `${8 + (i % 5) * 2}s`,
+  delay: `${(i % 7) * -1.3}s`,
+  dx: `${((i % 5) - 2) * 10}px`,
+  dy: `${-12 - (i % 4) * 8}px`,
+}));
 
 const specialisations = [
   { label: "Full-Stack Engineering", icon: Layers, detail: "Java · Spring Boot · React · Next.js" },
@@ -22,6 +34,30 @@ export function Hero() {
         className="pointer-events-none absolute -top-40 right-[-10%] h-[520px] w-[620px] rounded-full bg-[radial-gradient(closest-side,var(--violet-soft),transparent)]"
         aria-hidden
       />
+      <div
+        className="pointer-events-none absolute bottom-0 left-[-10%] h-[420px] w-[520px] rounded-full bg-[radial-gradient(closest-side,var(--cyan-soft),transparent)]"
+        aria-hidden
+      />
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+        {particles.map((p, i) => (
+          <span
+            key={i}
+            className="particle"
+            style={
+              {
+                left: p.left,
+                top: p.top,
+                width: p.size,
+                height: p.size,
+                "--dur": p.dur,
+                "--delay": p.delay,
+                "--dx": p.dx,
+                "--dy": p.dy,
+              } as React.CSSProperties
+            }
+          />
+        ))}
+      </div>
 
       <div className="container-page relative grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-7">
@@ -44,7 +80,7 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.08, ease }}
             className="text-balance-pretty mt-7 text-[2.6rem] leading-[1.02] font-semibold tracking-[-0.045em] text-fg sm:text-6xl lg:text-[4.6rem]"
           >
-            Engineering ideas into <Accent>intelligent</Accent> digital experiences.
+            Engineering Ideas into <Accent>Intelligent</Accent> Digital Experiences.
           </motion.h1>
 
           <motion.p
@@ -54,7 +90,9 @@ export function Hero() {
             className="mt-6 max-w-xl text-lg leading-relaxed text-muted"
           >
             I&apos;m <span className="text-fg">{site.name}</span>, a Software Engineer focused on building full-stack
-            applications, mobile experiences and AI-powered solutions.
+            applications, mobile experiences and AI-powered solutions. I work across Java, Spring Boot, React Native,
+            Next.js and Python, with experience contributing to real-world applications from requirements analysis and
+            implementation to testing and production releases.
           </motion.p>
 
           <motion.ul
@@ -86,7 +124,7 @@ export function Hero() {
             className="mt-9 flex flex-wrap items-center gap-3"
           >
             <ButtonLink href="#work">
-              View My Work
+              Explore My Work
               <ArrowDownRight className="size-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:translate-y-0.5" />
             </ButtonLink>
             <ButtonLink href={site.resumePath} variant="secondary" download>
@@ -117,21 +155,27 @@ export function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 0.2 }}
-          className="relative lg:col-span-5"
+          className="relative order-first lg:order-none lg:col-span-5"
         >
-          <div className="mx-auto max-w-[560px]">
-            <HeroVisual />
-            <p className="mt-2 text-center font-mono text-[10px] tracking-wide text-faint uppercase">
-              Illustrative system map · hover or tap a node
-            </p>
-          </div>
+          {site.character.hero ? (
+            <div className="px-4 pt-6 sm:px-10 lg:px-4 lg:pt-8">
+              <CharacterStage />
+            </div>
+          ) : (
+            <div className="mx-auto max-w-[560px]">
+              <HeroVisual />
+              <p className="mt-2 text-center font-mono text-[10px] tracking-wide text-faint uppercase">
+                Illustrative system map · hover or tap a node
+              </p>
+            </div>
+          )}
         </motion.div>
       </div>
 
       <a
-        href="#about"
+        href="#impact"
         className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[10px] tracking-[0.2em] text-faint uppercase transition-colors hover:text-fg lg:flex"
-        aria-label="Scroll to About section"
+        aria-label="Scroll to Engineering Impact section"
       >
         Scroll
         <span className="relative h-8 w-[18px] rounded-full border border-line-strong">

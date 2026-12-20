@@ -12,11 +12,8 @@ export const site = {
   title: "Software Engineer",
   tagline: "Full-Stack, Mobile & AI Development",
 
-  // PLACEHOLDER — replace with the professional email on your resume
-  email: "your.email@example.com",
-
-  // PLACEHOLDER — replace with your LinkedIn profile URL from your resume
-  linkedin: "https://www.linkedin.com/in/your-profile",
+  email: "navenithajeganath9497@gmail.com",
+  linkedin: "https://www.linkedin.com/in/navenitha-jeganath-544bb722b",
 
   // Put your resume at /public/resume.pdf (keep this name, or change it here)
   resumePath: "/resume.pdf",
@@ -28,7 +25,20 @@ export const site = {
   location: "",
 
   description:
-    "Navenitha Jeganath is a Software Engineer building full-stack applications, mobile experiences and AI-powered solutions with Java, Spring Boot, React, React Native, Next.js and PostgreSQL.",
+    "Navenitha Jeganath is a Software Engineer building full-stack applications, mobile experiences and AI-powered solutions with Java, Spring Boot, React Native, Next.js, PostgreSQL and Python.",
+
+  /**
+   * Cartoon character artwork. Put the image files in /public/character/
+   * and set the paths here (PNG or WebP with a transparent background works best).
+   * While a value is null, that spot shows the animated system map instead.
+   */
+  character: {
+    hero: "/character/navenitha.webp" as string | null,
+    heroAlt: "Cartoon illustration of Navenitha Jeganath in a dark blazer, smiling",
+    contact: "/character/navenitha-sm.webp" as string | null,
+    contactAlt: "Cartoon illustration of Navenitha Jeganath",
+    greeting: "Hi! I build full-stack, mobile and AI applications.",
+  },
 
   keywords: [
     "Software Engineer",
@@ -44,10 +54,11 @@ export const site = {
 } as const;
 
 export const navItems = [
+  { id: "impact", label: "Impact" },
   { id: "about", label: "About" },
-  { id: "toolkit", label: "Toolkit" },
-  { id: "work", label: "Work" },
-  { id: "engineering", label: "Engineering" },
   { id: "journey", label: "Journey" },
+  { id: "work", label: "Work" },
+  { id: "engineering", label: "Architecture" },
+  { id: "toolkit", label: "Skills" },
   { id: "contact", label: "Contact" },
 ] as const;

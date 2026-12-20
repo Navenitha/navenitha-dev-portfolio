@@ -1,11 +1,11 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Database, KeyRound, LayoutDashboard, Radio, Server, Smartphone, Workflow, type LucideIcon } from "lucide-react";
+import { Database, Layers, KeyRound, LayoutDashboard, Radio, Server, Smartphone, Workflow, type LucideIcon } from "lucide-react";
 import { useState } from "react";
 import { IllustrativeBadge, Tag } from "@/components/ui/primitives";
 
-type NodeId = "mobile" | "admin" | "api" | "auth" | "db" | "mq" | "ws";
+type NodeId = "mobile" | "admin" | "api" | "auth" | "jpa" | "db" | "mq" | "ws";
 
 interface ArchNode {
   id: NodeId;
@@ -55,7 +55,7 @@ const nodes: ArchNode[] = [
     responsibility: "Owns the business logic. Controllers validate requests, services apply the rules, repositories handle persistence.",
     role: "The centre of the system — every client action goes through it, so rules are enforced in one place.",
     tech: ["Java 21", "Spring Boot", "Spring Web", "Spring Data JPA", "Maven"],
-    talksTo: ["Asks Auth to verify tokens and roles", "Reads / writes PostgreSQL through JPA", "Publishes events to the message broker"],
+    talksTo: ["Asks Auth to verify tokens and roles", "Reads and writes data through Spring Data JPA", "Publishes events to the message broker"],
   },
   {
     id: "auth",
@@ -70,23 +70,35 @@ const nodes: ArchNode[] = [
     talksTo: ["Runs as a filter chain inside the API request pipeline"],
   },
   {
+    id: "jpa",
+    name: "Spring Data JPA",
+    short: "Hibernate ORM",
+    icon: Layers,
+    x: 650,
+    y: 190,
+    responsibility: "Maps Java objects to database tables and turns repository method calls into SQL.",
+    role: "The persistence layer: services ask repositories for data instead of writing SQL by hand.",
+    tech: ["Spring Data JPA", "Hibernate", "JPQL"],
+    talksTo: ["Called by the service layer through repository interfaces", "Sends SQL to PostgreSQL over JDBC"],
+  },
+  {
     id: "db",
     name: "PostgreSQL",
     short: "System of record",
     icon: Database,
-    x: 690,
-    y: 120,
+    x: 650,
+    y: 62,
     responsibility: "Durable, relational storage for application data, with versioned schema migrations.",
     role: "Source of truth. Only the API talks to it — clients never query the database directly.",
     tech: ["PostgreSQL", "Hibernate", "Flyway migrations"],
-    talksTo: ["Accessed by the API through Spring Data JPA repositories"],
+    talksTo: ["Queried by Hibernate on behalf of the API", "Schema changes applied by Flyway migrations"],
   },
   {
     id: "mq",
     name: "Message broker",
     short: "RabbitMQ",
     icon: Workflow,
-    x: 690,
+    x: 650,
     y: 340,
     responsibility: "Decouples work that doesn't need to finish inside a request — notifications, fan-out and background jobs.",
     role: "Lets the API respond quickly and hand off follow-up work reliably.",
@@ -111,7 +123,8 @@ const edges: { from: NodeId; to: NodeId; label: string }[] = [
   { from: "mobile", to: "api", label: "REST · JSON" },
   { from: "admin", to: "api", label: "REST · JSON" },
   { from: "api", to: "auth", label: "verify token" },
-  { from: "api", to: "db", label: "JPA / SQL" },
+  { from: "api", to: "jpa", label: "repositories" },
+  { from: "jpa", to: "db", label: "SQL · JDBC" },
   { from: "api", to: "mq", label: "publish" },
   { from: "mq", to: "ws", label: "relay" },
   { from: "ws", to: "mobile", label: "STOMP" },

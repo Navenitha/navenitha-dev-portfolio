@@ -27,6 +27,8 @@ export type MockupKind = "ocare" | "nexus" | "lisa" | "vision" | "generic";
 
 export interface CaseStudySection {
   id: string;
+  /** Optional tab this section belongs to; projects with tabs render a tabbed case study */
+  tab?: string;
   title: string;
   body: string[];
   bullets?: string[];
@@ -55,6 +57,8 @@ export interface Project {
   context: string;
   highlights: string[];
   architecture?: ArchitectureLayer[];
+  /** Ordered tab labels, used when sections carry a `tab` */
+  tabs?: string[];
   sections: CaseStudySection[];
 }
 
