@@ -98,6 +98,7 @@ All content lives in three files. The components read from them.
 - **Resume:** replace `public/resume.pdf`, keeping the same file name.
 - **Character artwork:** images live in `public/character/`. Paths and the greeting text are set in `lib/site.ts` → `character`.
 - **Impact figures:** `lib/profile.ts` → `metrics`.
+- **Contact form:** messages are delivered by [FormSubmit](https://formsubmit.co) to the address in `lib/site.ts` → `email`. The first submission sends a one-time activation email to that inbox. Click its link once, and every later message arrives directly. Optional: paste the random alias FormSubmit gives you into `formEndpoint` to keep your address out of the request.
 - **Projects:** each project has `categories` (filters), `featured`, `visible` and `sections` (case-study body). Every visible project gets a page at `/projects/<slug>`.
 - **Placeholders:** search the code for `PLACEHOLDER` and `VERIFY` to find values that still need confirming.
 

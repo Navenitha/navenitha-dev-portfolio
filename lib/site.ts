@@ -15,6 +15,11 @@ export const site = {
   email: "navenithajeganath9497@gmail.com",
   linkedin: "https://www.linkedin.com/in/navenitha-jeganath-544bb722b",
 
+  // Contact form delivery (FormSubmit). Leave empty to send to `email`.
+  // Optional: after activating, paste the random alias FormSubmit gives you here
+  // so your address isn't visible in the form's request.
+  formEndpoint: "",
+
   // Put your resume at /public/resume.pdf (keep this name, or change it here)
   resumePath: "/resume.pdf",
 

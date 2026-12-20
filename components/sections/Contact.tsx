@@ -2,25 +2,69 @@
 
 import Image from "next/image";
 import { motion } from "motion/react";
-import { ArrowUpRight, Download, Mail, Send } from "lucide-react";
+import { ArrowUpRight, Check, CheckCircle2, Copy, Download, Loader2, Mail, Send } from "lucide-react";
 import { useState, type SubmitEvent } from "react";
 import { site } from "@/lib/site";
 import { Accent, LinkedInIcon } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
 
+type Status = "idle" | "sending" | "sent" | "error";
+
 /**
- * The form opens the visitor's own email app with the message pre-filled (mailto:).
- * No data is sent to a server, so there's no backend, API key or spam surface to secure.
+ * Messages are delivered to the inbox in `site.email` by FormSubmit (formsubmit.co), a free
+ * form-to-email service: no backend or API key. The very first submission sends a one-time
+ * activation email to that inbox; click its link once and every later message arrives directly.
+ * Optional: after activating, FormSubmit gives a random alias. Put it in `site.formEndpoint`
+ * so your address isn't visible in the page code.
  */
 export function Contact() {
   const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [status, setStatus] = useState<Status>("idle");
+  const [copied, setCopied] = useState(false);
 
-  const onSubmit = (e: SubmitEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Hello from ${name.trim() || "your portfolio"}`);
-    const body = encodeURIComponent(`${message.trim()}\n\n— ${name.trim()}`);
-    window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
+    const form = e.currentTarget;
+    const honey = (form.elements.namedItem("_honey") as HTMLInputElement | null)?.value;
+    if (honey) return; // a bot filled the hidden field
+    setStatus("sending");
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${site.formEndpoint || site.email}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          message: message.trim(),
+          _subject: `Portfolio message from ${name.trim()}`,
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { success?: string | boolean };
+      if (res.ok && String(data.success) === "true") {
+        setStatus("sent");
+        setName("");
+        setEmail("");
+        setMessage("");
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
+  };
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(site.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      /* clipboard unavailable: the address is visible on screen */
+    }
   };
 
   return (
@@ -49,21 +93,32 @@ export function Contact() {
             </p>
 
             <div className="mt-10 space-y-3">
-              <a
-                href={`mailto:${site.email}`}
-                className="group flex items-center justify-between gap-4 rounded-2xl border border-line bg-surface/70 p-5 transition-colors hover:border-accent/50"
-              >
-                <span className="flex min-w-0 items-center gap-4">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">
-                    <Mail className="size-4" aria-hidden />
+              <div className="flex items-stretch gap-2">
+                <a
+                  href={`mailto:${site.email}`}
+                  className="group flex min-w-0 flex-1 items-center justify-between gap-4 rounded-2xl border border-line bg-surface/70 p-5 transition-colors hover:border-accent/50"
+                >
+                  <span className="flex min-w-0 items-center gap-4">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">
+                      <Mail className="size-4" aria-hidden />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block font-mono text-[10px] tracking-wider text-faint uppercase">Email</span>
+                      <span className="block truncate text-fg">{site.email}</span>
+                    </span>
                   </span>
-                  <span className="min-w-0">
-                    <span className="block font-mono text-[10px] tracking-wider text-faint uppercase">Email</span>
-                    <span className="block truncate text-fg">{site.email}</span>
-                  </span>
-                </span>
-                <ArrowUpRight className="size-4 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
-              </a>
+                  <ArrowUpRight className="size-4 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
+                </a>
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  aria-label={copied ? "Email address copied" : "Copy email address"}
+                  className="flex w-16 shrink-0 flex-col items-center justify-center gap-1 rounded-2xl border border-line bg-surface/70 text-[10px] text-muted transition-colors hover:border-accent/50 hover:text-fg"
+                >
+                  {copied ? <Check className="size-4 text-success" /> : <Copy className="size-4" />}
+                  {copied ? "Copied" : "Copy"}
+                </button>
+              </div>
               <a
                 href={site.linkedin}
                 target="_blank"
@@ -131,21 +186,40 @@ export function Contact() {
             )}
             <form onSubmit={onSubmit} className="rounded-3xl border border-line bg-surface/80 p-6 shadow-card backdrop-blur sm:p-8">
               <p className="text-lg font-semibold tracking-tight text-fg">Send a quick note</p>
-              <p className="mt-1 text-sm text-muted">Opens your email app with the message ready to send.</p>
+              <p className="mt-1 text-sm text-muted">It goes straight to my inbox, and I&apos;ll reply to the email you give.</p>
+              {/* Honeypot: hidden from people, tempting for bots */}
+              <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
               <div className="mt-6 space-y-4">
-                <div>
-                  <label htmlFor="contact-name" className="text-xs font-medium text-fg-soft">
-                    Your name
-                  </label>
-                  <input
-                    id="contact-name"
-                    required
-                    autoComplete="name"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    maxLength={100}
-                    className="mt-1.5 w-full rounded-xl border border-line bg-bg/70 px-4 py-3 text-sm text-fg outline-none transition-colors focus:border-accent/60"
-                  />
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="contact-name" className="text-xs font-medium text-fg-soft">
+                      Your name
+                    </label>
+                    <input
+                      id="contact-name"
+                      required
+                      autoComplete="name"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      maxLength={100}
+                      className="mt-1.5 w-full rounded-xl border border-line bg-bg/70 px-4 py-3 text-base text-fg outline-none transition-colors focus:border-accent/60 sm:text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="contact-email" className="text-xs font-medium text-fg-soft">
+                      Your email
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      required
+                      autoComplete="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      maxLength={200}
+                      className="mt-1.5 w-full rounded-xl border border-line bg-bg/70 px-4 py-3 text-base text-fg outline-none transition-colors focus:border-accent/60 sm:text-sm"
+                    />
+                  </div>
                 </div>
                 <div>
                   <label htmlFor="contact-message" className="text-xs font-medium text-fg-soft">
@@ -158,15 +232,40 @@ export function Contact() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     maxLength={2000}
-                    className="mt-1.5 w-full resize-y rounded-xl border border-line bg-bg/70 px-4 py-3 text-sm text-fg outline-none transition-colors focus:border-accent/60"
+                    className="mt-1.5 w-full resize-y rounded-xl border border-line bg-bg/70 px-4 py-3 text-base text-fg outline-none transition-colors focus:border-accent/60 sm:text-sm"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-fg text-sm font-medium text-bg transition-colors hover:bg-accent hover:text-white"
+                  disabled={status === "sending"}
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-fg text-sm font-medium text-bg transition-colors hover:bg-accent hover:text-white disabled:opacity-60"
                 >
-                  <Send className="size-4" /> Compose email
+                  {status === "sending" ? (
+                    <>
+                      <Loader2 className="size-4 animate-spin" /> Sending…
+                    </>
+                  ) : (
+                    <>
+                      <Send className="size-4" /> Send message
+                    </>
+                  )}
                 </button>
+                <div aria-live="polite" className="min-h-5 text-sm">
+                  {status === "sent" && (
+                    <p className="flex items-center gap-2 text-success">
+                      <CheckCircle2 className="size-4" /> Thanks! Your message is on its way. I&apos;ll get back to you soon.
+                    </p>
+                  )}
+                  {status === "error" && (
+                    <p className="text-danger">
+                      Sorry, that didn&apos;t go through. Please email me directly at{" "}
+                      <a href={`mailto:${site.email}`} className="underline underline-offset-2">
+                        {site.email}
+                      </a>
+                      .
+                    </p>
+                  )}
+                </div>
               </div>
             </form>
           </Reveal>
